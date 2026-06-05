@@ -5,7 +5,7 @@ Worker.
 
 - **Worker name:** `universal-url-proxy`
 - **Cloudflare account:** `2d318a59e0403b6e651837bef6566c72` (Aryn.hmd@gmail.com)
-- **Live URL:** _filled in after first deploy — see "Verify" below._
+- **Live URL:** `https://universal-url-proxy.aryn-hmd.workers.dev`
 
 ---
 
@@ -17,9 +17,9 @@ Worker.
   - `CLOUDFLARE_API_TOKEN` env var (token with **Workers Scripts: Edit**), and
     optionally `CLOUDFLARE_ACCOUNT_ID`.
 
-> Note: this project was first deployed via the Cloudflare API (the
-> `cloudflare-api` MCP `execute` tool) because the local `wrangler` CLI was not
-> authenticated. Both paths produce the same Worker; use whichever is available.
+> Note: this project is deployed with Wrangler OAuth on this machine. If local
+> Wrangler auth is unavailable in the future, the Cloudflare API upload path
+> below is an equivalent fallback.
 
 ---
 
@@ -74,7 +74,7 @@ POST /accounts/{account_id}/workers/scripts/universal-url-proxy/subdomain
 ## Verify (live, safe targets only)
 
 ```bash
-BASE="https://universal-url-proxy.<subdomain>.workers.dev"
+BASE="https://universal-url-proxy.aryn-hmd.workers.dev"
 
 # Usage page
 curl -s "$BASE/" | head
