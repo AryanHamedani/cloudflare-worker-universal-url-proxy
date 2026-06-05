@@ -1,0 +1,29 @@
+# Cloudflare Worker: universal URL proxy
+# Target URL is provided per request (path or ?url=), not hardcoded here.
+name = "universal-url-proxy"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# Workers logs (wrangler tail / dashboard observability)
+[observability]
+enabled = true
+
+# ---------------------------------------------------------------------------
+# Optional configuration (uncomment to use). These are read from `env` in the
+# Worker. All are OPTIONAL — the proxy works with safe defaults if unset.
+# ---------------------------------------------------------------------------
+# [vars]
+# Comma-separated host allowlist. When set, ONLY these hosts (and their
+# subdomains) may be proxied. Leave unset to allow any public host.
+# ALLOWED_HOSTS = "example.com,api.github.com"
+#
+# Comma-separated extra host denylist (suffix match), on top of the built-in
+# private/loopback/link-local SSRF blocks.
+# BLOCKED_HOSTS = "metadata.google.internal"
+#
+# Set to "manual" to surface upstream 3xx redirects to the caller instead of
+# following them server-side. Default ("follow") follows redirects in code,
+# re-validating each hop against the SSRF guard before fetching it.
+# REDIRECT_MODE = "manual"
+#
+# Max upstream response size hint is enforced by Cloudflare limits, not here.

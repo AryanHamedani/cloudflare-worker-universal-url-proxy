@@ -1,0 +1,29 @@
+{
+  "name": "cloudflare-worker-universal-url-proxy",
+  "version": "1.0.0",
+  "description": "Universal URL/path-based HTTP proxy on Cloudflare Workers. Target URL is supplied per request via path or ?url= query.",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "cloudflare",
+    "workers",
+    "proxy",
+    "cors-proxy",
+    "url-proxy",
+    "ssrf"
+  ],
+  "author": "AryanHamedani",
+  "license": "MIT",
+  "devDependencies": {
+    "vitest": "^2.1.8",
+    "wrangler": "^4.0.0"
+  }
+}
